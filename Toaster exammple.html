@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Toastr Example</title>
+  <script src="https://cdnjs.cloudflare.com/ajaxjs/latest/toastr.min.js"></script>
+<link rel="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+
+
+</head>
+<body>
+
+  <h2>Toastr Notification Example</h2>
+  <button id="showToast">Show Toast</button>
+
+  <script>
+    $(document).ready(function() {
+      $('#showToast').click(function() {
+        toastr.success('Hello! This is a success toast.', 'Success');
+      });
+    });
+  </script>
+
+</body>
+</html>

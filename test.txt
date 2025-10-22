@@ -1,0 +1,48 @@
+hElllo
+PEople
+
+
+
+  <div>
+                <img src="https://th.bing.com/th/id/OIP.sMmIyMeWYZsxPjRP0Qzq0wHaE8?r=0&o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3" id="trans" class="imgCategory">  
+                <label class="imgCaption">Fruit Salad   
+                    <button id="Added" class="btn-cart" onclick="addToCart('Fruit Salad',235)"  style="margin-top: 10px"  value="Fruit Salad">Add to Cart</button></label>    
+                </div>
+            <div>
+                <img src="https://th.bing.com/th/id/OIP.Kg2KdPVjHpzfSuqHLRACugHaE7?r=0&o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3" class="imgCategory">    
+                 <div class="imgCaption">Sweets 
+                    <button id="Added" class="btn-cart"  style="margin-top: 10px" onclick="addToCart('Sweets',135)"  value="Sweets">Add to Cart</button></div>
+                </div>
+                <div>
+                <img src="https://wallpapercrafter.com/desktop3/929713-background-beverage-carbonated-drink-carbonated.jpg" class="imgCategory">
+                     <div class="imgCaption">CoolDrinks  
+                         <button id="Added" class="btn-cart"  style="margin-top: 10px"  onclick="addToCart('CoolDrinks',50)" value="CoolDrinks">Add to Cart</button></div>
+                 </div>
+                <div>
+                <img src="https://bing.com/th?id=OSK.c05407ca097c340feb1ed4111b70153f" class="imgCategory">
+                     <div class="imgCaption">Ice Creams   <button id="Added" class="btn-cart"  style="margin-top: 10px" onclick="addToCart('Ice Creams ',200)"  value="Ice Creams">Add to Cart</button></div>
+                </div>
+                <div>
+                <img src="https://th.bing.com/th/id/OIP.wa-Yu5ua9XY2rbL0FcwNAQHaLH?w=202&h=303&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" class="imgCategory"> 
+                <div class="imgCaption">Soups <button class="btn-cart"  style="margin-top: 10px" onclick="addToCart('Soups',100)" value="Soups">Add to Cart</button>      
+                </div>
+                </div>
+                <div>
+                <img src="https://th.bing.com/th/id/OIP.a8Py8rF2EgDxkveg8d5LIAHaEK?w=325&h=183&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" class="imgCategory">
+                <div class="imgCaption">Chicken biryani
+                      <button id="Added" class="btn-cart"  style="margin-top: 10px" onclick="addToCart('Chicken biryani ',300)" value="Chicken biryani">Add to Cart</button>
+                </div>
+                </div>
+                <div>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRawQb31n3cYCIjCbVxWR091DOt_GPlzcQn4A&s" class="imgCategory">
+                <div class="imgCaption">Chicken Starters
+                    <button id="Added" class="btn-cart"  style="margin-top: 10px"  onclick="addToCart('Chicken Starters ',300)" value="Chicken Starters">Add to Cart</button>
+                </div>
+                </div>
+                <div>
+                <img src="https://th.bing.com/th/id/OIP.a8Py8rF2EgDxkveg8d5LIAHaEK?w=325&h=183&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" class="imgCategory">
+                <div class="imgCaption">Veg Starters
+                      <button id="Added"  class="btn-cart"   style="margin-top: 10px" onclick="addToCart('Veg Starters ',200)" value="Veg Starters">Add to Cart</button>
+                </div>
+                </div>
+                </div>

@@ -1,0 +1,126 @@
+<html>
+<head>
+    <style>
+    .slider-container {
+  position: relative;
+  width: 600px;
+  height: 350px;
+  overflow: hidden;
+  margin: auto;
+}
+ 
+.slider {
+  position: relative;
+  height: 100%;
+}
+ 
+.slide {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: all 0.6s ease;
+  object-fit: cover;
+}
+ 
+.slide.active {
+  left: 0;
+  opacity: 1;
+  z-index: 2;
+}
+ 
+.slide.exit-left {
+  left: -100%;
+  opacity: 0;
+  z-index: 1;
+}
+ 
+.slide.enter-right {
+  left: 0;
+  opacity: 1;
+  z-index: 2;
+}
+ 
+/* Buttons */
+button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  background: rgba(0, 0, 0, 0.4);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-size: 20px;
+}
+#prev { left: 10px; }
+#next { right: 10px; }
+    </style>
+
+<script>
+    const slides = document.querySelectorAll('.slide');
+let currentIndex = 0;
+ 
+function showSlide(newIndex) {
+  if (newIndex === currentIndex) return;
+ 
+  const currentSlide = slides[currentIndex];
+  const nextSlide = slides[newIndex];
+ 
+  // Animate current slide out
+  currentSlide.classList.remove('active');
+  currentSlide.classList.add('exit-left');
+ 
+  // Prepare next slide
+  nextSlide.classList.remove('exit-left');
+  nextSlide.classList.add('enter-right');
+ 
+  setTimeout(() => {
+    // Cleanup previous slide
+    currentSlide.classList.remove('exit-left');
+    // Hide all slides
+    slides.forEach(slide => {
+      if (slide !== nextSlide) {
+        slide.classList.remove('active', 'enter-right');
+      }
+    });
+ 
+    // Show new slide
+    nextSlide.classList.add('active');
+  }, 600); // Matches CSS transition duration
+ 
+  currentIndex = newIndex;
+}
+
+document.getElementById('next').addEventListener('click', () => {
+  const nextIndex = (currentIndex + 1) % slides.length;
+  showSlide(nextIndex);
+});
+ 
+document.getElementById('prev').addEventListener('click', () => {
+  const prevIndex = (currentIndex - 1 + slides.length) % slides.length;
+  showSlide(prevIndex);
+});
+
+
+</script>
+</head>
+<body>
+<div class="slider-container">
+<div class="slider" id="slider">
+<img src="https://th.bing.com/th/id/OIP.sMmIyMeWYZsxPjRP0Qzq0wHaE8?r=0&o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3" class="slide active">
+<img src="https://th.bing.com/th/id/OIP.sMmIyMeWYZsxPjRP0Qzq0wHaE8?r=0&o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3" class="slide">
+<img src="https://th.bing.com/th/id/OIP.sMmIyMeWYZsxPjRP0Qzq0wHaE8?r=0&o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3" class="slide">
+<img src="https://th.bing.com/th/id/OIP.sMmIyMeWYZsxPjRP0Qzq0wHaE8?r=0&o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3" class="slide">
+
+</div>
+<button id="prev">⟨</button>
+<button id="next">⟩</button>
+</div>
+
+</body>
+
+</html>

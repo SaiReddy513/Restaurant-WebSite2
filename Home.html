@@ -1,0 +1,354 @@
+<html>
+<head>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+        integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="stylesheet" href="home.css"></a>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <title>
+        Yummy-Resturant
+    </title>
+</head>
+
+<body>
+    <div class="Pagelayout">
+        <!--Navigation Links with button-->
+        <div class="nav">
+            <nav aria-label="Navigation Links">
+                <a href="#" id="home">HOME</a>
+                <a href="#Footer">CONTACT</a>
+                <a href="#CATEGORY">CATEGORY</a>
+                <a href="#Gallery">GALLERY</a>
+                <div id="book">
+                    <button onclick="document.querySelector('.Book_demo').scrollIntoView({behavior:'smooth'})">Book a Table </button>
+                </div>
+                <input type="button" class="fa" value="&#xf07a;" onclick="OpenCartModalPopup()"
+                    style="font-size:48px;color:#ce1212;border:none;background-color: white; margin-left: 165%; margin-top: -60px;">
+            </nav>
+        </div>
+        <div class="main">
+            <h1 style="color:darkslategray">Enjoy Your Healthy
+                <br>
+                <span style="margin-left: 0px;">Delicious Food</span> <span class="spoon">&#127860;</span>
+                <span style="opacity: 0.6;font-family: 'Times New Roman', Times, serif;">We are team of talented
+                    designers <br>making websites with Bootstrap</span>
+                <div>
+                       <button style="margin-top:20px;margin-right: auto;"
+                        onclick="document.querySelector('.Book_demo').scrollIntoView({behavior:'smooth'})"
+                        class="btn2">Book a Table</button>
+                </div>
+            </h1>
+            
+            <img id="float" src="https://themewagon.github.io/yummy-red/assets/img/hero-img.png">
+        </div>
+        <div class="popup">
+            <form onsubmit=" return orderConfrimPopup(event)" id="frmpopup">
+                <h1>
+                    Cart
+                </h1>
+                <img id="imageEmp" style="width:100px;height: 100px;"
+                    src="https://cdn-icons-png.flaticon.com/512/11329/11329060.png"></img>
+                <div class="CartHeader">
+                    <table class="cartTable" style="display: none;">
+                        <thead>
+                            <th scope="col">Cart</th>
+                            <th scope="col">Quantity</th>
+                            <th scope="col">Price</th>
+                        </thead>
+                        <tbody id="cartBody">
+                        </tbody>
+                        <span id="emptyMsg"></span>
+                    </table>
+                </div>
+                <input type="submit" id="btnOrder" class="sbt-order" style="display: none;" value="Confrim Order">
+            </form>
+            <span class="closeImage cursor" onclick="closePop()">&times;</span>
+            <div class="OrderPopUP">
+                <div>
+                    <img style="height: 80px;width: 70px;"
+                        src="https://th.bing.com/th/id/OIP.9un7oG8x0gUEJl3DzIYPWAHaHa?r=0&o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3">
+                    <i style="display: flex;align-items: center;justify-content: center;margin-top: 10px;">Ordered
+                        Successfully</i>
+                </div>
+            </div>
+        </div>
+        <div cLass="Category">
+            <div class="category" id="CATEGORY">
+                <h2 style="margin-left: 50px;">Category</h2><br>
+                <div class="rotate">
+                    <img src="https://technext.github.io/food-bar/img/banner/shape3.png" alt="">
+                </div>
+            </div>
+        </div>
+        <div class="Types" id="TypeCategory" class="imgCategory">
+            <div class="Tab">
+                <input type="button" value="Starters" class="btn-items" id="Starters_1" onclick="Starters()"
+                    style="color:#ce1212">
+                <input type="button" value="Non-Veg" class="btn-items" id="Starters_2" onclick="NonVeg(this)">
+                <input type="button" value="Deserts" class="btn-items" id="Starters_3" onclick="Deserts(this)">
+            </div>
+        </div>
+        <div class="Starters-type">
+            <div class="r1">
+                <div>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRawQb31n3cYCIjCbVxWR091DOt_GPlzcQn4A&s"
+                        class="imgCategory">
+                    <div class="imgCaption">Chicken Starters
+                        <button id="Added" class="btn-cart" style="margin-top: 10px"
+                            onclick="addToCart('Chicken Starters ',300)" value="Chicken Starters">Add to Cart</button>
+                    </div>
+                </div>
+                <div>
+                    <img src="https://th.bing.com/th/id/OIP.a8Py8rF2EgDxkveg8d5LIAHaEK?w=325&h=183&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3"
+                        class="imgCategory">
+                    <div class="imgCaption">Veg Starters
+                        <button id="Added" class="btn-cart" style="margin-top: 10px"
+                            onclick="addToCart('Veg Starters ',200)" value="Veg Starters">Add to Cart</button>
+                    </div>
+                </div>
+                <div>
+                    <img src="https://th.bing.com/th/id/OIP.wa-Yu5ua9XY2rbL0FcwNAQHaLH?w=202&h=303&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3"
+                        class="imgCategory">
+                    <div class="imgCaption">Soups <button class="btn-cart" style="margin-top: 10px"
+                            onclick="addToCart('Soups',100)" value="Soups">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="r2">
+                <div>
+                    <img src="https://www.hooghlybawarchi.com/img/menu-item/paneer-vegetables.jpg" class="imgCategory">
+                    <div class="imgCaption">Panner <br>
+                        <button id="Added" class="btn-cart" style="margin-top: 10px" onclick="addToCart('Panner',300)"
+                            value="Chicken biryani">Add to Cart</button>
+                    </div>
+                </div>
+                <div>
+                    <img src="https://th.bing.com/th/id/R.3bd5e659b94860dea7f3a2cef908a5ae?rik=mAV8a3JuoiezZg&riu=http%3a%2f%2fdigtoknow.com%2fwp-content%2fuploads%2f2015%2f09%2fStarter-Recipes.jpg&ehk=25DvV%2b7OL%2bX0flyyfA%2flqU4LpEUT2C%2bIbogbiCH3w8s%3d&risl=&pid=ImgRaw&r=0"
+                        class="imgCategory">
+                    <div class="imgCaption">Rolls
+                        <button id="Added" class="btn-cart" style="margin-top: 10px" onclick="addToCart('Rolls ',300)"
+                            value="Rolls">Add to Cart</button>
+                    </div>
+                </div>
+                <div>
+                    <img src="https://th.bing.com/th/id/OIP.e18zxSE0OxxMjqI6261o2wHaFw?r=0&o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3"
+                        class="imgCategory">
+                    <div class="imgCaption">Gobi<br>
+                        <button id="Added" class="btn-cart" style="margin-top: 10px" onclick="addToCart('Gobi ',300)"
+                            value="Gobi">Add to Cart</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="Non-Veg" style="display: none;">
+            <div class="R1">
+                <div class="one">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRawQb31n3cYCIjCbVxWR091DOt_GPlzcQn4A&s"
+                        class="imgCategory">
+                    <div class="imgCaption">Chicken Starters
+                        <button id="Added" class="btn-cart" style="margin-top: 10px"
+                            onclick="addToCart('Chicken Starters ',300)" value="Chicken Starters">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="Five">
+                    <img src="https://th.bing.com/th/id/OIP.a8Py8rF2EgDxkveg8d5LIAHaEK?w=325&h=183&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3"
+                        class="imgCategory">
+                    <div class="imgCaption">Chicken 65
+                        <button id="Added" class="btn-cart" style="margin-top: 10px"
+                            onclick="addToCart('Chicken 65 ',200)" value="Chicken 65">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="Two">
+                    <img src="https://th.bing.com/th/id/OIP.wa-Yu5ua9XY2rbL0FcwNAQHaLH?w=202&h=303&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3"
+                        class="imgCategory">
+                    <div class="imgCaption">Chicken Soups <button class="btn-cart" style="margin-top: 10px"
+                            onclick="addToCart('Chicken  Soups',100)" value="Chicken Soups">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="R2">
+                <div class="Four">
+                    <img src="https://www.hooghlybawarchi.com/img/menu-item/paneer-vegetables.jpg" class="imgCategory">
+                    <div class="imgCaption">Chicken 555
+                        <button id="Added" class="btn-cart" style="margin-top: 10px"
+                            onclick="addToCart('Chicken 555',300)" value="Chicken 555">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="Four">
+                    <img src="https://th.bing.com/th/id/R.3bd5e659b94860dea7f3a2cef908a5ae?rik=mAV8a3JuoiezZg&riu=http%3a%2f%2fdigtoknow.com%2fwp-content%2fuploads%2f2015%2f09%2fStarter-Recipes.jpg&ehk=25DvV%2b7OL%2bX0flyyfA%2flqU4LpEUT2C%2bIbogbiCH3w8s%3d&risl=&pid=ImgRaw&r=0"
+                        class="imgCategory">
+                    <div class="imgCaption">Egg Rolls
+                        <button id="Added" class="btn-cart" style="margin-top: 10px"
+                            onclick="addToCart('Egg Rolls ',300)" value="Egg  Rolls">Add to Cart</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="Desertss" style="display: none;">
+            <div class="Row11">
+
+                <div class="Six">
+                    <img src="https://th.bing.com/th/id/OIP.O-s32BNW2iJs_GKdjjmz0AHaE4?r=0&o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3"
+                        class="imgCategory">
+                    <div class="imgCaption">Ice Creams
+                        <button id="Added" class="btn-cart" style="margin-top: 10px"
+                            onclick="addToCart('Ice Creams ',300)" value="Ice Creams">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="Eight">
+                    <img src="https://th.bing.com/th/id/OIP.2vHcW0ifqfJF0C9rndmm2gHaFj?r=0&o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3"
+                        class="imgCategory">
+                    <div class="imgCaption">Choclate Cup Desert
+                        <button id="Added" class="btn-cart" style="margin-top: 10px"
+                            onclick="addToCart('Chicken 65 ',200)" value="Chicken 65">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="seven">
+                    <img src="https://wallpapercrafter.com/desktop3/929713-background-beverage-carbonated-drink-carbonated.jpg"
+                        class="imgCategory">
+                    <div class="imgCaption">CoolDrinks
+                        <button id="Added" class="btn-cart" style="margin-top: 10px"
+                            onclick="addToCart('CoolDrinks',50)" value="CoolDrinks">Add to Cart</button>
+                    </div>
+                </div>
+
+            </div>
+            <div class="Row22">
+                <div class="eight">
+                    <img src="https://th.bing.com/th/id/OIP.zzDdxq8aJ2a_nN94H-XiPAHaEK?r=0&o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3"
+                        class="imgCategory">
+                    <div class="imgCaption">Choclate Cake Mix
+                        <button id="Added" class="btn-cart" style="margin-top: 10px"
+                            onclick="addToCart('Choclate Cake Mix',300)" value="Choclate Cake Mix">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="Header">
+            <h1 id="gallery_text">GALLERY</h1>
+            <h4>Check Our <span style="color:maroon;">Gallery</span></h4>
+        </div>
+        <div class="GalleryData" id="Gallery">
+            <img class="card" src="https://themewagon.github.io/yummy-red/assets/img/gallery/gallery-5.jpg">
+            <img class="card" src="https://themewagon.github.io/yummy-red/assets/img/gallery/gallery-1.jpg">
+            <img class="card" src="https://themewagon.github.io/yummy-red/assets/img/gallery/gallery-2.jpg">
+            <img class="card" src="https://themewagon.github.io/yummy-red/assets/img/gallery/gallery-3.jpg">
+            <img class="card" src="https://themewagon.github.io/yummy-red/assets/img/gallery/gallery-4.jpg">
+            <img class="card" src="https://themewagon.github.io/yummy-red/assets/img/gallery/gallery-1.jpg">
+            <img class="card" src="https://themewagon.github.io/yummy-red/assets/img/gallery/gallery-2.jpg">
+        </div>
+        <div id="imageModel" class="modal">
+            <span class="closeImage cursor" onclick="closeModal()">&times;</span>
+            <img class="modal-content" id="fullimage">
+        </div>
+        <div class="Book_demo">
+            <div id="HeadingForBooking" style="color:#cda45e">
+                <h1>RESERVATION</h1>
+                <h1>Book a Table</h1>
+            </div>
+            <form id="myForm" method="post">
+                <div class="form">
+                    <div id="row1">
+                        <input type="text" class="formdata" placeholder="Your Name" id="Username" required>
+                        <input type="mail" class="formdata" placeholder="Your Mail" id="email" required>
+                        <input type="text" class="formdata" placeholder="Your number" id="number" required><br>
+                    </div>
+                    <div id="row2" style="margin-top: 15px;">
+                        <input type="date" class="formdata" style="color:white;" required>
+                        <input type="time" class="formdata" style="color:white;" required>
+                        <input type="number" class="formdata" placeholder="Number of People" id="numofPeople"><br>
+                    </div>
+                    <div class="textarea">
+                        <textarea class="formdata" style=" width: 64%;max-width:100%;resize:verticall;margin-top: 15px;"
+                            placeholder="Message(Optional)"></textarea><br>
+                    </div>
+                </div>
+                <div class="tablebook">
+                    <button type="button" onclick=" validation()" id="btn-form" style="margin-top:15px">Book A Table</button>
+                </div>
+            </form>
+            <div>
+                <input type="button" id="navbar" class="tohide" value="&uarr;"
+                    onclick="document.querySelector('.nav').scrollIntoView({behavior:'smooth'})">
+            </div>
+        </div>
+        <div class="footer" id="Footer">
+            <span>CONTACT</span>
+            <h3>Need Help ?<span style="color:red;font-weight: normal;font-size: larger;">Contact US</span></h3>
+        </div>
+        <div class="contactDetails">
+            <pre><i class="icon bi bi-geo-alt flex-shrink-0"  id="icon"></i>&nbsp;Location <br><span style="padding: 50px;">A108 Adam Street, New York, NY 535022</span></pre>
+            <pre><i class="icon bi bi-telephone flex-shrink-0" id="icon2"></i>&nbsp;Call Us <br><span style="padding:50px">7032756677</span></pre>
+            <pre><i class="icon bi bi-envelope flex-shrink-0"  id="icon3"></i>&nbsp;Email Us<br><span style="padding:50px">Info@gmail.com</span></pre>
+            <pre><i class="icon bi bi-clock flex-shrink-0" id="icon4"></i>&nbsp;Opening Hours<br><span style="padding: 50px;"><b>Mon-Sat:</b> 11AM - 23PM; <b>Sunday:</b> Closed</span></pre>
+        </div>
+        <div class="color">
+            <button value="Feedback" id="Feedback"><span>Feedback</span></button>
+        </div>
+        <div class="FeedbackData">
+            <div>
+                <span class="closeFeedback" onclick="closeSuccessFeedback()">&times;</span>
+                <div>
+                    <p style="margin-left: 10px;">
+                        Please Share Your Feedback
+                    </p>
+                    <div class="response">
+                        <button class="btn-response" onclick="SuccessFeedback()">&#128077;</button>
+                    </div>
+                    <div class="response">
+                        <button class="btn-response" onclick="closebadFeedback()">&#128078;</button>
+                    </div>
+                    <button class="btn-asklater" onclick="closeSuccessFeedback()">Ask Me Later</button>
+                </div>
+            </div>
+            <div class="HideTrueCase">
+                <span class="doneFeedback">
+                    <div class="pi pi-check-circle">
+                        &#10004;
+                    </div>
+
+                </span>
+                <div class="hideContent">
+                    <div>
+                        <h4>Thanks for your feedback!</h5><br><br><br>
+                    </div>
+                    <div>
+                        <input type="button" value="OK"
+                            style="border-radius: 10px;width: 50px; height: 30px;background-color: red;"
+                            onclick="closeSuccessFeedback();">
+                    </div>
+                </div>
+            </div>
+
+            <form id="my-form">
+                <div class="Badfeedback">
+                    <div>
+                        <h4 style="margin-left: 15px;">
+                            What's giving you trouble?
+                        </h4>
+                    </div>
+                    <div class="feedbackradiobutton">
+                        <label><input type="radio" name="options" class="radioBtn" value="Something isn't working">Something isn't
+                            working</label><br>
+                        <input type="radio" name="options" class="radioBtn" value="The page is too slow">The page is too slow<br>
+                        <input type="radio" name="options" class="radioBtn" value="Something else">Bad Coluring<br>
+                        <input type="radio" name="options" class="radioBtn" value="Design part is not need to improve">Design part is not
+                        need to improve<br>
+                    </div>
+                    <div class="falseFeedback">
+                        <input type="button" value="Cancel" onclick="BadFeedbackhandler()" class="btns-design"
+                            style="color:blue">
+                        <input type="button" value="Submit" id="btn-disable" class="btns-design" onclick="BadFeedbackhandler2()"
+                            style="background-color: blue;color:aliceblue">
+                    </div>
+                </div>
+            </form>
+        </div>
+</body>
+<script src="Home.js"></script>
+</html>
